@@ -75,7 +75,7 @@ public class ImageEditBean implements DialogBean, Serializable {
         if (innerWidth < 640) {
             options.setContentWidth(String.valueOf(innerWidth) + "px");
         }
-        PrimeFaces.current().dialog().openDynamic("/dialog/imageEditDialog", options, 
+        PrimeFaces.current().dialog().openDynamic("/page/dialog/imageEditDialog", options, 
                 DialogParameters.builder()
                 .parameter(DialogParameters.Parameter.builder("mediaId").add(media.getId()))
                 .parameter(DialogParameters.Parameter.builder("image").add(media.getImage()))

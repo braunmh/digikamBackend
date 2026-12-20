@@ -14,8 +14,8 @@
             org.primefaces.application.DialogNavigationHandler
         </navigation-handler>
         <view-handler>
-<!--            org.primefaces.application.DialogViewHandler -->
-            org.braun.digikam.web.CustomViewHandler
+            org.primefaces.application.DialogViewHandler
+<!--            org.braun.digikam.web.CustomViewHandler  -->
         </view-handler>
         <!--resource-bundle>
             <base-name>org.braun.digikam.common.LabelResourceBundle</base-name>

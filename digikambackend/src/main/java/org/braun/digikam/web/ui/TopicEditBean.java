@@ -120,7 +120,7 @@ public class TopicEditBean implements DialogBean, Serializable {
             .onShow("hideLoaderWidgetByDialogFramework()")
             .build();
 
-        PrimeFaces.current().dialog().openDynamic("/admin/topicEditDialog", options, 
+        PrimeFaces.current().dialog().openDynamic("/page/admin/topicEditDialog", options, 
             DialogParameters.builder()
             .parameter(DialogParameters.Parameter.builder("id").add(id))
             .parameter(DialogParameters.Parameter.builder("update").add(update))

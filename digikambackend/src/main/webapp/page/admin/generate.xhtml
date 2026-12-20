@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:comp="http://xmlns.jcp.org/jsf/composite/comp">
+
+    <body>
+
+        <ui:composition template="/resources/common.xhtml">
+            <ui:param name="title" value="Thumbnail Generierung"/>
+            <ui:define name="navigation">
+                <comp:navigation/>
+            </ui:define>
+            <ui:define name="content">
+                <div class="command">
+                    <p:selectBooleanCheckbox id="status" value="#{adminBeanDk.busy}" 
+                        itemLabel="Thumbnail Generierung aktiv" 
+                        disabled="true"/>
+                    <p:commandButton styleClass="di-button" id="generate" value="Generieren" 
+                        action="#{adminBeanDk.generate()}" update="@form" />
+                </div>
+            </ui:define>
+        </ui:composition>
+
+    </body>
+</html>

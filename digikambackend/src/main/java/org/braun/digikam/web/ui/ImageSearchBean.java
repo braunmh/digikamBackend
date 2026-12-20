@@ -30,6 +30,7 @@ import org.braun.digikam.backend.model.ImageInternal;
 import org.braun.digikam.backend.model.Keyword;
 import org.braun.digikam.backend.model.Media;
 import org.braun.digikam.backend.search.ConditionParseException;
+import org.braun.digikam.web.im.SessionUserBeanDk;
 import org.braun.digikam.web.model.CatAperture;
 import org.braun.digikam.web.model.CatExposure;
 import org.braun.digikam.web.model.CatFocalLength;
@@ -58,7 +59,7 @@ public class ImageSearchBean implements Serializable {
     private final transient DateTimeFormatter isoDate = DateTimeFormatter.ofPattern("MM.yyyy");
     
     @Inject 
-    private SessionUserBean sessionUserBean;
+    private SessionUserBeanDk sessionUserBean;
     
     @Inject
     private ImageFacade imageFacade;
@@ -140,7 +141,7 @@ public class ImageSearchBean implements Serializable {
                         entriesPerMonth.get(current).getEntries().add(media);
                     }
                 }
-                String outCome = "/search/result.xhtml";
+                String outCome = "/page/search/result.xhtml";
                 return outCome;
             }
         } catch (ValidationException e) {

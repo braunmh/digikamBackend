@@ -9,6 +9,7 @@ import java.util.List;
 import org.braun.digikam.backend.NodeFactory;
 import org.braun.digikam.backend.ejb.TopicFacade;
 import org.braun.digikam.backend.model.Keyword;
+import org.braun.digikam.web.im.SessionUserBeanDk;
 import org.braun.digikam.web.model.TopicSearchParameter;
 import org.braun.digikam.web.model.TopicView;
 import org.omnifaces.cdi.ViewScoped;
@@ -29,7 +30,7 @@ public class TopicSearchBean implements Serializable {
     private TopicFacade topicFacade;
     
     @Inject
-    private SessionUserBean sessionUserBean;
+    private SessionUserBeanDk sessionUserBean;
     
     @PostConstruct
     public void init() {

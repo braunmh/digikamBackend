@@ -18,7 +18,7 @@ public class ImageCopyrightDao extends AbstractDao<ImageCopyright> {
     private static final String FIND_CREATORS = "SELECT distinct i.value FROM ImageCopyright i where i.property = 'creator' order by i.value";
     private static final String FIND_AUTHOR_CAMERA_STATISTIC = 
         """
-        select count(*) count, im.make, im.model, COALESCE(ic.value, 'unbekannt') creator
+        select count(*) count, COALESCE(im.make, 'unbekannt') make, COALESCE(im.model, 'unbekannt') model, COALESCE(ic.value, 'unbekannt') creator
         from ImageMetadata im left join ImageCopyright ic on im.imageid = ic.imageid and ic.property = 'creator'
         group by ic.value, im.make, im.model
         order by 4, 2, 3""";

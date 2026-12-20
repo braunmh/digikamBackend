@@ -68,8 +68,9 @@ public class ImageMetadataDao extends AbstractDao<ImageMetadata>  {
     private static final String ALL_COMBINATIONS = 
             """
             select distinct concat(make, ', ', model) camera, ifnull(lens, '') lens 
-            from ImageMetadata
-            order by 1, 2""";
+                from ImageMetadata 
+                where not make is null and not model is null
+                order by 1, 2""";
     
     public List<CameraLens> getAllCombinations() {
         Query query = getEntityManager().createNativeQuery(ALL_COMBINATIONS, CameraLensView.class);

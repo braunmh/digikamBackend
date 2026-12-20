@@ -17,6 +17,7 @@ import org.braun.digikam.backend.ejb.ImageFacade;
 import org.braun.digikam.backend.ejb.TopicFacade;
 import org.braun.digikam.backend.model.ImageInternal;
 import org.braun.digikam.backend.model.Media;
+import org.braun.digikam.web.im.SessionUserBeanDk;
 import org.omnifaces.cdi.ViewScoped;
 import org.primefaces.PrimeFaces;
 
@@ -31,7 +32,7 @@ public class TopicDisplayBean implements Serializable {
     private static final Logger LOG = LogManager.getLogger();
     
     @Inject 
-    private SessionUserBean sessionUserBean;
+    private SessionUserBeanDk sessionUserBean;
     
     @Inject
     private ImageFacade imageFacade;

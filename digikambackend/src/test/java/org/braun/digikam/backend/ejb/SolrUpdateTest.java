@@ -55,8 +55,18 @@ public class SolrUpdateTest extends BaseTest {
     public void updateImages() {
         EntityTransaction userTransaction = null;
         try {
-            EntityManager em = getEntityManager();
+            EntityManager em = getEntityManager(); // LAOWA 90mm f/2,8 2x Ultra Macro APO
             userTransaction = em.getTransaction();
+            String sqlStatementLens = """
+            SELECT i.id, substr(ar.identifier, 16) root, a.relativePath, i.name,
+                i.modificationDate, ii.orientation, null as data, ii.width, ii.height, t.imageId
+            FROM AlbumRoots ar inner join Albums a on (ar.id = a.albumRoot) inner join Images i on a.id = i.album
+                inner join ImageInformation ii on i.id = ii.imageId inner join ImageMetadata im on ii.imageid = im.imageid
+                left join Thumbnail t on i.id = t.imageId
+            where (im.lens = 'LAOWA 90mm f/2,8 2x Ultra Macro APO') 
+            order by 3, 4"""; 
+            Query query = em.createNativeQuery(sqlStatementLens, ThumbnailToGenerate.class);
+/*            
             String sqlStatement = """
             SELECT i.id, substr(ar.identifier, 16) root, a.relativePath, i.name,
                 i.modificationDate, ii.orientation, null as data, ii.width, ii.height, t.imageId
@@ -66,8 +76,9 @@ public class SolrUpdateTest extends BaseTest {
             where (ii.creationDate between ?1 and ?2) 
             order by 3, 4"""; // createNativeQuery
             Query query = em.createNativeQuery(sqlStatement, ThumbnailToGenerate.class)
-                    .setParameter(1, newDate(2025, 6, 4, 0, 0, 0))
-                    .setParameter(2, newDate(2025, 6, 4, 23, 59, 59));
+                    .setParameter(1, newDate(2026, 5, 1, 0, 0, 0))
+                    .setParameter(2, newDate(2026, 6, 1, 23, 59, 59));
+*/
             List<ThumbnailToGenerate> result = query.getResultList();
 
             
@@ -118,15 +129,15 @@ public class SolrUpdateTest extends BaseTest {
         }
     }
 
-    //@Test
+    @Test
     public void updateImageTest() {
         EntityManager em = getEntityManager();
-
         NodeFactory.getInstance().refresh(getTagsFacade(em).findAll());
 
         String sql
                 = """
-            select * from ImageFull where creationDate between {d '2025-05-30'} and {d '2025-06-01'}
+            select * from ImageFull where creationDate between {d '2026-11-07'} and {d '2026-11-08'}
+                  or creationDate between {d '2026-09-18'} and {d '2026-09-20'}
             """;
         // skipped 89476 'location'='176.29444444444442,68.56194444444445'
         List<ImageFull> source = em.createNativeQuery(sql, ImageFull.class).getResultList();

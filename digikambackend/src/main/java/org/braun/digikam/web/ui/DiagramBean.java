@@ -15,6 +15,7 @@ import org.braun.digikam.backend.CameraLensFactory;
 import org.braun.digikam.backend.dao.ImageMetadataDao;
 import org.braun.digikam.web.component.diagram.DiagramModel;
 import org.braun.digikam.web.component.diagram.Point;
+import org.braun.digikam.web.im.SessionUserBeanDk;
 import org.braun.digikam.web.model.CatDiagram;
 import org.braun.digikam.web.model.DiagramParameter;
 import org.braun.digikam.web.model.ValidationException;
@@ -36,7 +37,7 @@ public class DiagramBean implements Serializable {
     private ImageMetadataDao imageMetadatafacade;
 
     @Inject
-    private SessionUserBean userBean;
+    private SessionUserBeanDk userBean;
 
     private DiagramModel<Double> model;
 
